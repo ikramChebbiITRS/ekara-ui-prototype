@@ -3,17 +3,18 @@
 Interactive HTML/CSS/JS prototype of the Ekara product UI.
 Used to review layout, component behaviour, and UX flows, then hand off to engineering.
 
-**Live preview (main):** https://mighumb.github.io/ekara-ui-prototype/  
+**Live preview (main):** https://ikramchebbiitrs.github.io/ekara-ui-prototype/  
 Opens **directly** on the default Measures screen (same deploy for every module). Optional screen list: `?hub=1` on the root URL.
 
 **Canonical URLs** (all updated together on each merge to `main`):
 
 | Screen | URL |
 |--------|-----|
-| Default entry (RUM user journey) | https://mighumb.github.io/ekara-ui-prototype/measures/explore/rum/user-journey-mapping/ |
-| Webhooks | https://mighumb.github.io/ekara-ui-prototype/webhooks/ |
-| Alert rules | https://mighumb.github.io/ekara-ui-prototype/settings/alerts/ |
-| RUM Trackers | https://mighumb.github.io/ekara-ui-prototype/settings/rum/trackers/ |
+| Default entry (RUM user journey) | https://ikramchebbiitrs.github.io/ekara-ui-prototype/measures/explore/rum/user-journey-mapping/ |
+| Incidents | https://ikramchebbiitrs.github.io/ekara-ui-prototype/measures/explore/incidents/ |
+| Webhooks | https://ikramchebbiitrs.github.io/ekara-ui-prototype/webhooks/ |
+| Alert rules | https://ikramchebbiitrs.github.io/ekara-ui-prototype/settings/alerts/ |
+| RUM Trackers | https://ikramchebbiitrs.github.io/ekara-ui-prototype/settings/rum/trackers/ |
 
 Switch modules with the **bento** menu (top right) on any screen. Shared CSS/JS versions are defined in `assets/js/prototype-routes.js` (`npm run check:assets` enforces the same `?v=` on every HTML page).
 
@@ -41,8 +42,8 @@ Workflow **Deploy Pages** pushes each PR to `gh-pages` under `previews/pr-<numbe
 
 1. **One-time (repo admin):** **Settings** → **Pages** → **Build and deployment** → **Deploy from a branch** → branch **`gh-pages`**, folder **`/` (root)**.  
    (While Pages still points at `main`, preview URLs under `gh-pages` are not served.)
-2. Open the PR → wait for green **Deploy Pages** → use the preview URL in the bot comment (only screens touched in that PR). Example for a Trackers PR:  
-   `https://mighumb.github.io/ekara-ui-prototype/previews/pr-6/settings/rum/trackers/`
+2. Open the PR → wait for green **Deploy Pages** → use the preview URL in the bot comment (only screens touched in that PR). Example for an Incidents PR:  
+   `https://ikramchebbiitrs.github.io/ekara-ui-prototype/previews/pr-1/measures/explore/incidents/`
 3. After merge to `main`, the workflow updates the site root on `gh-pages` (preview folders are kept).
 
 Asset cache-bust query params (`ekara.css?v=…`, `webhooks.js?v=…`) are bumped on each deploy-worthy change so the live page loads fresh files.
@@ -55,11 +56,11 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Starts a local static server on port 3456 and runs E2E specs in `tests/e2e/` (`alerts.spec.js`, `webhooks.spec.js`, `rum-journey.spec.js`). The same suite runs on **pull requests and pushes to `main`** via the [E2E tests](.github/workflows/e2e.yml) workflow.
+Starts a local static server on port 3456 and runs E2E specs in `tests/e2e/` (`alerts.spec.js`, `webhooks.spec.js`, `rum-journey.spec.js`, `incidents.spec.js`). The same suite runs on **pull requests and pushes to `main`** via the [E2E tests](.github/workflows/e2e.yml) workflow.
 
 ### Prototype data in the browser (`localStorage`)
 
-Only some screens **persist edits** in the browser so you can rehearse CRUD without a backend. Other screens (e.g. RUM user journey mapping) use **in-memory mock data** — a refresh resets them.
+Only some screens **persist edits** in the browser so you can rehearse CRUD without a backend. Other screens (RUM user journey mapping, Measures Incidents) use **in-memory mock data** — a refresh resets them. Incidents rows are illustrative: grouped error counts, a search in the Error header, a selection cap of 10, Actions for one exclusion range, and a Details panel with an Errors section ([CR-2904](https://iplabel.atlassian.net/browse/CR-2904)).
 
 | `localStorage` key | Screen |
 |--------------------|--------|
@@ -75,5 +76,6 @@ Remove a key (or clear site data) to reset that screen to its seeded defaults. K
 /assets/css/ekara.css    Shared component styles
 /assets/js/              Shared scripts
 /docs/                   Context, principles, design system, coverage
+/measures/explore/incidents/   Measures Incidents page
 /webhooks/               Webhooks page
 ```
