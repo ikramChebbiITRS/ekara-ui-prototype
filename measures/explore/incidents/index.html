@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incidents — Ekara Measures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/tokens.css?v=154">
+  <link rel="stylesheet" href="../../../assets/css/ekara.css?v=154">
+</head>
+<body>
+  <div class="app-layout">
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="../../../assets/images/ekara-logo.svg" alt="" class="topbar-logo" width="32" height="32">
+        <div class="topbar-breadcrumb">
+          Measures | Explore &gt; <span>Incidents</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-account">
+          My account
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="currentColor"><path d="M1 1l4 4 4-4"/></svg>
+        </div>
+        <button class="topbar-icon-btn" aria-label="Help">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+        <button class="topbar-icon-btn" aria-label="Notifications">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-badge"></span>
+        </button>
+        <div class="topbar-avatar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v1h20v-1c0-3.3-6.7-5-10-5z"/></svg>
+        </div>
+        <div class="bento-menu-wrap">
+          <button type="button" class="topbar-icon-btn" id="btn-bento" aria-label="Modules" aria-expanded="false" aria-haspopup="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/>
+              <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+              <circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>
+            </svg>
+          </button>
+          <div class="bento-menu" id="bento-menu" hidden>
+            <button type="button" class="bento-menu-item active" data-module="Measures" aria-current="page">
+              <svg class="bento-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M4 19V10"/><path d="M9 19V5"/><path d="M14 19v-7"/><path d="M19 19V8"/>
+                <circle cx="18" cy="6" r="3"/>
+              </svg>
+              <span>Measures</span>
+            </button>
+            <button type="button" class="bento-menu-item" data-module="Infrastructure">
+              <svg class="bento-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="12" cy="18" r="2"/><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/>
+                <path d="M12 16V10"/><path d="M6 8v2a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V8"/>
+              </svg>
+              <span>Infrastructure</span>
+            </button>
+            <button type="button" class="bento-menu-item" data-module="Settings">
+              <svg class="bento-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09A1.65 1.65 0 0 0 15 4.6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+              <span>Settings</span>
+            </button>
+            <button type="button" class="bento-menu-item" data-module="Management">
+              <svg class="bento-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.5"/>
+                <path d="M5.5 20c1.6-3.2 4.2-5 6.5-5s4.9 1.8 6.5 5"/>
+              </svg>
+              <span>Management</span>
+            </button>
+            <button type="button" class="bento-menu-item" data-module="Ekara Green">
+              <svg class="bento-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M5 19c8-1 12-8 13-14-6 1-12 5-13 14Z"/>
+                <path d="M8 14c2-2 5-4 9-5"/>
+              </svg>
+              <span>Ekara Green</span>
+            </button>
+            <button type="button" class="bento-menu-item" data-module="Incident Guard">
+              <svg class="bento-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path d="M12 3 5 6v5c0 5 3.5 8.5 7 10 3.5-1.5 7-5 7-10V6l-7-3Z"/>
+                <circle cx="12" cy="12" r="2"/>
+              </svg>
+              <span>Incident Guard</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <div class="sidebar-item">
+          <div class="sidebar-group-toggle" data-sidebar-toggle>
+            <span class="sidebar-group-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+              Overview
+            </span>
+            <svg class="sidebar-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+        <div class="sidebar-subitems collapsed" data-sidebar-group>
+          <div class="sidebar-item sidebar-subitem">Executive summary</div>
+          <div class="sidebar-item sidebar-subitem">Goals</div>
+          <div class="sidebar-item sidebar-subitem">Status timeline</div>
+        </div>
+
+        <div class="sidebar-item">
+          <div class="sidebar-group-toggle" data-sidebar-toggle>
+            <span class="sidebar-group-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              View in real time
+            </span>
+            <svg class="sidebar-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+        <div class="sidebar-subitems collapsed" data-sidebar-group>
+          <div class="sidebar-item sidebar-subitem">Console</div>
+          <div class="sidebar-item sidebar-subitem">Scenario status</div>
+        </div>
+
+        <div class="sidebar-item">
+          <div class="sidebar-group-toggle" data-sidebar-toggle>
+            <span class="sidebar-group-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Explore
+            </span>
+            <svg class="sidebar-chevron expanded" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+        <div class="sidebar-subitems" data-sidebar-group>
+          <div class="sidebar-item sidebar-subitem">Performance</div>
+          <a href="./" class="sidebar-item sidebar-subitem sidebar-subitem-link active" aria-current="page">Incidents</a>
+          <div class="sidebar-item sidebar-subitem">Failures</div>
+          <div class="sidebar-item sidebar-subitem">Trend</div>
+          <div class="sidebar-item sidebar-subitem">RUM</div>
+          <div class="sidebar-item sidebar-subitem">RUM trends</div>
+          <a href="../rum/user-journey-mapping/" class="sidebar-item sidebar-subitem sidebar-subitem-link">RUM user journey mapping</a>
+        </div>
+
+        <div class="sidebar-item">
+          <div class="sidebar-group-toggle" data-sidebar-toggle>
+            <span class="sidebar-group-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              Dive deeper
+            </span>
+            <svg class="sidebar-chevron collapsed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </div>
+        </div>
+        <div class="sidebar-subitems collapsed" data-sidebar-group>
+          <div class="sidebar-item sidebar-subitem">Compare design</div>
+          <div class="sidebar-item sidebar-subitem">Compare sites</div>
+          <div class="sidebar-item sidebar-subitem">Failures by site</div>
+          <div class="sidebar-item sidebar-subitem">Step analysis</div>
+        </div>
+      </nav>
+      <div class="sidebar-footer">v3.43.0 © 2026 ip-label</div>
+    </aside>
+
+    <main class="main-content">
+      <div class="rum-journey-filters" role="region" aria-label="Incident filters">
+        <div class="measure-filter-field measure-filter-field--grow">
+          <div class="ekara-date-range-picker" data-ekara-date-range id="filter-date-range-picker" aria-label="Date range">
+            <input type="hidden" id="filter-date-range" value="06/10/2026 - 01/11/2026" data-ekara-date-range-value>
+          </div>
+        </div>
+        <div class="measure-filter-field">
+          <div class="measure-filter-inline" data-ekara-inline-select>
+            <span class="measure-filter-prefix">Scenarios</span>
+            <select class="measure-filter-select" id="filter-scenario" aria-label="Scenarios">
+              <option value="all">All</option>
+              <option value="Brightwell-J01-MeterReading">Brightwell-J01-MeterReading</option>
+              <option value="sc1">sc1</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="incidents-heading">
+        <div>
+          <h1 class="page-title" id="page-title">Incidents - from 6 October to 1 November 2026</h1>
+          <p class="incidents-meta" id="incident-count" aria-live="polite"></p>
+          <p class="incidents-note" id="limit-note" hidden></p>
+        </div>
+        <div class="incidents-actions">
+          <button type="button" class="btn btn-primary" id="actions-btn" disabled aria-expanded="false" aria-controls="actions-menu">
+            Actions
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="currentColor" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+          </button>
+          <div class="dropdown-menu incidents-menu" id="actions-menu">
+            <button type="button" class="dropdown-item" id="act-choice">Exclude data</button>
+            <form id="act-form" class="incidents-exclude hidden" onsubmit="return false;">
+              <label class="form-label" for="act-from">From</label>
+              <input class="form-input" id="act-from" type="text" value="06/10/2026 00:00" autocomplete="off">
+              <label class="form-label" for="act-to">To</label>
+              <input class="form-input" id="act-to" type="text" value="01/11/2026 23:59" autocomplete="off">
+              <p class="form-error" id="act-error" hidden>Enter a start and an end.</p>
+              <div class="incidents-exclude-actions">
+                <button type="button" class="btn btn-primary" id="act-apply">Exclude</button>
+                <button type="button" class="btn btn-outline" id="act-cancel">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="incidents-table-wrap">
+        <table class="incidents-table">
+          <thead>
+            <tr>
+              <th class="incidents-check"><input type="checkbox" id="select-all" aria-label="Select up to 10 shown incidents"></th>
+              <th>Opened</th>
+              <th>Closed</th>
+              <th>Duration</th>
+              <th>Scenario</th>
+              <th>Application</th>
+              <th class="incidents-error-head">
+                <div class="incidents-error-line">
+                  <button type="button" id="error-toggle" aria-expanded="false" aria-controls="error-search">
+                    Error
+                    <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true">
+                      <circle cx="7" cy="7" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+                      <path d="M10.4 10.4 L13.5 13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                    </svg>
+                  </button>
+                  <label class="incidents-error-search" id="error-search" hidden>
+                    <input id="error-query" type="text" autocomplete="off" placeholder="Search errors" aria-label="Search errors">
+                  </label>
+                </div>
+              </th>
+              <th class="incidents-details-col"><span class="incidents-sr">Details</span></th>
+              <th class="incidents-menu-col"><span class="incidents-sr">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="incident-rows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay"></div>
+  <div class="slide-panel" id="slide-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" aria-hidden="true">
+    <div class="slide-panel-header">
+      <h2 class="slide-panel-title" id="panel-title"></h2>
+      <button type="button" class="slide-panel-close" id="panel-close" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="slide-panel-body" id="panel-body"></div>
+    <div class="slide-panel-footer">
+      <button type="button" class="btn btn-primary" id="panel-done">Close</button>
+    </div>
+  </div>
+
+  <script src="../../../assets/js/tooltip.js?v=3"></script>
+  <script src="../../../assets/js/prototype-routes.js?v=1"></script>
+  <script src="../../../assets/js/bento.js?v=3"></script>
+  <script src="../../../assets/js/ekara-date-range-picker.js?v=2"></script>
+  <script src="../../../assets/js/ekara-inline-select.js?v=3"></script>
+  <script src="../../../assets/js/incidents.js?v=1"></script>
+</body>
+</html>

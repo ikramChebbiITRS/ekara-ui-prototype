@@ -16,6 +16,7 @@ Only implemented screens are listed.
 | Page | Path | JIRA |
 |------|------|------|
 | RUM user journey mapping | [/measures/explore/rum/user-journey-mapping/](https://mighumb.github.io/ekara-ui-prototype/measures/explore/rum/user-journey-mapping/) | [DFY-21875](https://iplabel.atlassian.net/browse/DFY-21875) / [DFY-23088](https://iplabel.atlassian.net/browse/DFY-23088) — path exploration mock (`?demo=empty`, `?demo=error` for states) |
+| Incidents | [/measures/explore/incidents/](https://mighumb.github.io/ekara-ui-prototype/measures/explore/incidents/) | [CR-2904](https://iplabel.atlassian.net/browse/CR-2904) — Error column with repeated-message counts, column search, select up to 10, Actions group exclusion, row exclusion, Details panel with an Errors section. Illustrative rows, in memory for the session. |
 
 ## Infrastructure
 
